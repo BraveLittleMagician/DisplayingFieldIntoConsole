@@ -14,7 +14,8 @@
         area.AddStayable(3);
         area.RemoveStayable(1);
         var enumer = area.GetEnumerator(center);
-        foreach (var square in enumer.PositionsStayables) Console.WriteLine(square);
+        foreach (var square in enumer.PositionsAll) Console.WriteLine(square);
+        DrawField(enumer.PositionsAll);
     }
 
     private static Square AutoCenterSquare()
@@ -23,7 +24,7 @@
     }
     private static void SetFieldParameters(byte x, byte y, byte z, byte w)
     {
-        if (_x == 0 || _y == 0)
+        if (x == 0 || y == 0)
         {
             Console.WriteLine("Поле пустое (x или y равно 0)");
             return;
@@ -57,15 +58,15 @@
             return true;
         }
     }
-    private static void DrawField(Dictionary<(byte, byte), Dictionary<Square, Stayable>> squares)
+    private static void DrawField(Dictionary<Square, Stayable> squares)
     {
         if (!fieldCreated) return;
 
-        Console.WriteLine($"Поле: X={_x}, Y={_y}, Z={_z}, W={_w}");
+        Console.WriteLine($"\nПоле: X={_x}, Y={_y}, Z={_z}, W={_w}");
         Console.WriteLine();
 
         if (_z == 0 && _w == 0)
-            Draw2DSlice(0, 0, new Dictionary<Square, Stayable>());
+            Draw2DSlice(0, 0, squares);
         else
             for (byte currentW = _w; currentW > 0; currentW--)
             {
@@ -73,41 +74,38 @@
                 for (byte currentZ = _z; currentZ > 0; currentZ--)
                 {
                     Console.WriteLine($"Z={currentZ - 1}:\n");
-                    Draw2DSlice(currentZ, currentW, new Dictionary<Square, Stayable>());
+                    Draw2DSlice(currentZ, currentW, (Dictionary<Square, Stayable>)squares.Where(p => p.Key.W == (currentW - 1) && p.Key.Z == (currentZ - 1)));
                     Console.WriteLine();
                 }
                 Console.WriteLine("----------------------------------------");
             }
 
-        static void Draw2DSlice(byte currentZ, byte currentW, IDictionary<Square, Stayable> squares)
+        static void Draw2DSlice(byte currentZ, byte currentW, Dictionary<Square, Stayable> squares)
         {
             bool marked = false;
-            (byte, byte, byte, byte) min = new();
-            (byte, byte, byte, byte) max = new();
+            Square min = new();
+            Square max = new();
             for (byte currentY = _y; currentY > 0; currentY--)
             {
                 Console.Write($"{currentY - 1}".PadLeft(3, ' ')[..3].PadRight(4, ' ')[..4]);
                 for (byte currentX = 0; currentX < _x; currentX++)
                 {
-                    (byte, byte, byte, byte) cur = (currentX, (byte)(currentY - 1), (byte)(currentZ - 1), (byte)(currentW - 1));
-                    //char symbol = squares.Contains(cur) ? 'X' : '.';
+                    Square square = new () { X = currentX, Y = currentY - 1, Z = currentZ - 1, W = currentW - 1 };
                     char symbol = '.';
-                    if (symbol == 'X')
+                    if (squares.TryGetValue(square, out var stayable))
                     {
+                        symbol = stayable == Stayable.Stay ? 'X' : '0';
+
                         if (!marked)
                         {
                             marked = true;
-                            min = cur;
-                            max = cur;
+                            min = square;
+                            max = square;
                         }
                         else
                         {
-                            Square curSquare = new() { X = cur.Item1, Y = cur.Item2, Z = cur.Item3, W = cur.Item4 };
-                            Square minSquare = new() { X = min.Item1, Y = min.Item2, Z = min.Item3, W = min.Item4 };
-                            Square maxSquare = new() { X = max.Item1, Y = max.Item2, Z = max.Item3, W = max.Item4 };
-
-                            min = curSquare < minSquare ? ((byte)curSquare.X, (byte)curSquare.Y, (byte)curSquare.Z, (byte)curSquare.W) : min;
-                            max = curSquare > maxSquare ? ((byte)curSquare.X, (byte)curSquare.Y, (byte)curSquare.Z, (byte)curSquare.W) : max;
+                            min = square < min ? square : min;
+                            max = square > max ? square : max;
                         }
                     }
                     Console.Write(symbol + " ");
@@ -124,20 +122,5 @@
                 Console.WriteLine();
             }
         }
-    }
-    private static Dictionary<(byte z, byte w), Dictionary<Square, Stayable>> ToDoubleDictionary(IEnumerable<Square> squares) 
-    {
-        Dictionary<(byte, byte), Dictionary<Square, Stayable>> result = new();
-
-        foreach (var s in squares)
-        {
-            if (s.X < 0 || s.X > byte.MaxValue ||
-                s.Y < 0 || s.Y > byte.MaxValue ||
-                s.Z < 0 || s.Z > byte.MaxValue || 
-                s.W < 0 || s.W > byte.MaxValue) continue;
-            byte x = (byte)s.X; byte y = (byte)s.Y; byte z = (byte)s.Z; byte w = (byte)s.W;
-        }
-
-        return result;
     }
 }
