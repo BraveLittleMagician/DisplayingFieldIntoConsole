@@ -14,7 +14,7 @@
         area.AddStayable(3);
         area.RemoveStayable(1);
         var enumer = area.GetEnumerator(center);
-        foreach (var square in enumer.AllPossiblePositions) Console.WriteLine(square);
+        foreach (var square in enumer.PositionsStayables) Console.WriteLine(square);
     }
 
     private static Square AutoCenterSquare()
