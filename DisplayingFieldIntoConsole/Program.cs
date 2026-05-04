@@ -8,16 +8,13 @@
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
 
-        var area = new RelativeArea<Axes2D>();
-        area.IncreaseRadius();
-        area.IncreaseRadius();
-        area.AddStayable(3);
-        area.RemoveStayable(1);
-        var enumer = area.GetEnumerator(center);
-        foreach (var square in enumer.PositionsAll) Console.WriteLine(square);
-        DrawField(enumer.PositionsAll);
+        var area = new RelativeArea<Axes2D>(); Console.WriteLine("\nПосле создания зоны"); S(area, center);
+        area.IncreaseRadius(); Console.WriteLine(nameof(area.IncreaseRadius)); S(area, center);
+        area.IncreaseRadius(); Console.WriteLine(nameof(area.IncreaseRadius)); S(area, center);
+        area.AddStayable(3); Console.WriteLine(nameof(area.AddStayable) + "(3)"); S(area, center);
+        area.RemoveStayable(1); Console.WriteLine(nameof(area.RemoveStayable) + "(1)"); S(area, center);
     }
-
+    private static void S(RelativeArea<Axes2D> area, Square center) => DrawField(area.GetEnumerator(center).PositionsAll);
     private static Square AutoCenterSquare()
     {
         return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
@@ -62,7 +59,6 @@
     {
         if (!fieldCreated) return;
 
-        Console.WriteLine($"\nПоле: X={_x}, Y={_y}, Z={_z}, W={_w}");
         Console.WriteLine();
 
         if (_z == 0 && _w == 0)
@@ -74,7 +70,7 @@
                 for (byte currentZ = _z; currentZ > 0; currentZ--)
                 {
                     Console.WriteLine($"Z={currentZ - 1}:\n");
-                    Draw2DSlice(currentZ, currentW, (Dictionary<Square, Stayable>)squares.Where(p => p.Key.W == (currentW - 1) && p.Key.Z == (currentZ - 1)));
+                    Draw2DSlice(currentZ, currentW, (Dictionary<Square, Stayable>)squares.Where(p => p.Key.W == currentW && p.Key.Z == currentZ));
                     Console.WriteLine();
                 }
                 Console.WriteLine("----------------------------------------");
@@ -87,15 +83,15 @@
             Square max = new();
             for (byte currentY = _y; currentY > 0; currentY--)
             {
-                Console.Write($"{currentY - 1}".PadLeft(3, ' ')[..3].PadRight(4, ' ')[..4]);
+                byte temp = currentY; temp--;
+                Console.Write($"{temp}".PadLeft(3, ' ')[..3].PadRight(4, ' ')[..4]);
                 for (byte currentX = 0; currentX < _x; currentX++)
                 {
-                    Square square = new () { X = currentX, Y = currentY - 1, Z = currentZ - 1, W = currentW - 1 };
+                    Square square = new() { X = currentX, Y = temp, Z = currentZ, W = currentW };
                     char symbol = '.';
                     if (squares.TryGetValue(square, out var stayable))
                     {
-                        symbol = stayable == Stayable.Stay ? 'X' : '0';
-
+                        symbol = stayable == Stayable.Stay ? '+' : '-';
                         if (!marked)
                         {
                             marked = true;
