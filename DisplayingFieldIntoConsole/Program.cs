@@ -7,14 +7,15 @@
     {
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
-
+        
         var area = new RelativeArea<Axes2D>(); Console.WriteLine("\nПосле создания зоны"); S(area, center);
-        area.IncreaseRadius(); Console.WriteLine(nameof(area.IncreaseRadius)); S(area, center);
-        area.IncreaseRadius(); Console.WriteLine(nameof(area.IncreaseRadius)); S(area, center);
-        area.AddStayable(3); Console.WriteLine(nameof(area.AddStayable) + "(3)"); S(area, center);
-        area.RemoveStayable(1); Console.WriteLine(nameof(area.RemoveStayable) + "(1)"); S(area, center);
+
+        RelativePattern<Offset2D> rel = new(); Console.WriteLine("\nПосле создания зоны"); 
+        S(rel, center);
+
     }
-    private static void S(RelativeArea<Axes2D> area, Square center) => DrawField(area.GetEnumerator(center).PositionsAll);
+    private static void S(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
+    private static void S(RelativePattern<Offset2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
     private static Square AutoCenterSquare()
     {
         return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
