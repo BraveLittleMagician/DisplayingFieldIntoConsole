@@ -15,6 +15,8 @@
         patterns.AddPattern(new Offset2D { Y = Offset.MinusOne });
         patterns.AddPattern(new Offset2D { X = Offset.One });
         patterns.AddPattern(new Offset2D { X = Offset.MinusOne });
+
+
     }
 
     private static void All(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
