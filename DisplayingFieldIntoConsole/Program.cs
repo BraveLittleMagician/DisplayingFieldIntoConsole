@@ -8,9 +8,11 @@
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
 
-        var area = new RelativeArea<Axes2D>(); Console.WriteLine("\nПосле создания зоны"); Stayables(area, center);
+        //var area = new RelativeArea<Axes2D>(); Console.WriteLine("\nПосле создания зоны"); Stayables(area, center);
 
-        RelativePattern<Offset2D> rel = new(); Console.WriteLine("\nПосле создания зоны"); Stayables(rel, center);
+        //RelativePattern<Offset2D> rel = new(); Console.WriteLine("\nПосле создания зоны"); Stayables(rel, center);
+
+        var patterns = new RelativePatterns<Offset2D>(new Offset2D { X = Offset.MinusOne, Y = Offset.One });
     }
 
     private static void All(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
