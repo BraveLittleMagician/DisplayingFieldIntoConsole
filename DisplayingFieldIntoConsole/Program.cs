@@ -5,16 +5,19 @@
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
 
-        var patterns = new RelativeGraph<Square2D>();
-        patterns.Add(new() { Y = 1 }, new StayablesImmutable(5, new int[] { 0, 3, 5 }));
-        patterns.Add(new() { Y = 2 }, new StayablesImmutable(1)); 
-        patterns.Add(new() { Y = 3, X = 1 }, new StayablesImmutable());
-        patterns.Add(new() { Y = 4, X = -4 }, new StayablesImmutable(5, new int[] { 3 }));
-        patterns.Add(new() { Y = 5, X = -3 }, new StayablesImmutable(3, new int[] { 0 }));
-        patterns.Add(new() { Y = 3, X = -4 }, new StayablesImmutable(1));
+        Piece pawn = new();
+
+        RelativeArea<Axes2D> area = new();
+        var movementComb = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
+
+        RelativeArea<Axes2D> modifierOfArea = new();
+        IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
+
+        pawn.Movements.Add(movementComb);
+        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
+            movement.Modifiers.Add(modifier, isAttack: false);
 
 
-        All(patterns, center);
     }
 
     #region Методы
@@ -196,5 +199,40 @@
     {
         return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
     }
+
+
+    #region LogPositions
+    public static void LogPositions(Piece piece, bool onlyMovement = true)
+    {
+        int n = 1;
+        foreach (var m in piece.Movements.All)
+        {
+            Console.WriteLine($"\nПеремещение #{n}:");
+            Console.WriteLine("Квадраты перемещений:");
+            foreach (var s in m.GetPositions(Square.Zero, false))
+                Console.WriteLine($"    {s}");
+
+            if (!onlyMovement)
+            {
+                Console.WriteLine("\nКвадраты атаки:");
+                foreach (var s in m.GetPositions(Square.Zero, true))
+                    Console.WriteLine($"    {s}");
+            }
+            n++;
+        }
+        if (n == 1)
+            Console.WriteLine($"Нет перемещений");
+    }
+    public static void LogCanDisplace(Square[] pathArray, Piece piece) => LogCan(new PathSquare(pathArray), piece);
+    public static void LogCanDisplace(int[] pathArray, Piece piece) => LogCan(new PathInt(pathArray), piece);
+    private static void LogCan<T>(Path<T> path, Piece piece) where T : struct
+    {
+        if (piece.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
+        {
+            var result = movement.CanDisplace(path, false);
+            Console.WriteLine($"\nМожно ли двигаться по пути: {path}? {result}");
+        }
+    }
+    #endregion
     #endregion
 }
