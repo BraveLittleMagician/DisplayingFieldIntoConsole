@@ -1,17 +1,22 @@
 ﻿public class Program
 {
-    private static byte _x, _y, _z, _w;
-    private static bool fieldCreated = false;
-
     public static void Main()
     {
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
 
         var patterns = new RelativeGraph<Square2D>();
-        
+        bool r = patterns.Add(new() { Y = 1 }, new StayablesImmutable(5, new int[]{ 0, 3, 5 }));
+
+
         All(patterns, center);
+        Stayables(patterns, center);
     }
+
+    #region Методы
+
+    private static byte _x, _y, _z, _w;
+    private static bool fieldCreated = false;
 
     private static void All(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
     private static void Stayables(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
@@ -187,4 +192,5 @@
     {
         return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
     }
+    #endregion
 }
