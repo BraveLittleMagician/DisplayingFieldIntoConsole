@@ -8,37 +8,13 @@
         SetFieldParameters(11, 11, 0, 0);
         var center = AutoCenterSquare();
 
-        Offset2D fup = new () { Y = Offset.One};
-        var patterns = new RelativePatterns<Offset2D>(fup);
+        var patterns = new RelativeGraph<Square2D>();
         
-        bool r1 = patterns.AddLevel(fup, new Offset2D { X = Offset.One, Y = Offset.One });
-        bool r2 = patterns.AddOffset(fup, 1, new Offset2D { X = Offset.MinusOne, Y = Offset.One });
-        bool r3 = patterns.ChangeStayable(fup, 0, new Offset2D { Y = Offset.One }, Stayable.NotStay);
-        
-        Offset2D bup = new() { Y = Offset.MinusOne };
-        bool r4 = patterns.AddPattern(bup);
-        
-        bool r5 = patterns.AddLevel(bup, new Offset2D { X = Offset.One, Y = Offset.MinusOne });
-        bool r6 = patterns.AddOffset(bup, 1, new Offset2D{ X = Offset.MinusOne, Y = Offset.MinusOne });
-        bool r7 = patterns.ChangeStayable(bup, 0, bup, Stayable.NotStay);
-
-        Offset2D rup = new() { X = Offset.One };
-        bool r8 = patterns.AddPattern(rup);
-        
-        bool r9 = patterns.AddLevel(rup, new Offset2D { X = Offset.One, Y = Offset.One });
-        bool r10 = patterns.AddOffset(rup, 1, new Offset2D { X = Offset.One, Y = Offset.MinusOne });
-        bool r11 = patterns.ChangeStayable(rup, 0, rup, Stayable.NotStay);
-
-        Offset2D lup = new() { X = Offset.MinusOne };
-        bool r12 = patterns.AddPattern(lup);
-
-        bool r13 = patterns.AddLevel(lup, new Offset2D { X = Offset.MinusOne, Y = Offset.One });
-        bool r14 = patterns.AddOffset(lup, 1, new Offset2D { X = Offset.MinusOne, Y = Offset.MinusOne });
-        bool r15 = patterns.ChangeStayable(lup, 0, lup, Stayable.NotStay);
-        
-        Console.WriteLine($"{r1} {r2} {r3} {r4} {r5} {r6} {r7} {r8} {r9} {r10} {r11} {r12} {r13} {r14} {r15}"); All(patterns, center);
+        All(patterns, center);
     }
 
+    private static void All(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
+    private static void Stayables(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
     private static void All(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
     private static void Stayables(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
     private static void All(RelativePatterns<Offset2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
