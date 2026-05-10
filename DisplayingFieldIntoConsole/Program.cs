@@ -6,11 +6,15 @@
         var center = AutoCenterSquare();
 
         var patterns = new RelativeGraph<Square2D>();
-        bool r = patterns.Add(new() { Y = 1 }, new StayablesImmutable(5, new int[]{ 0, 3, 5 }));
+        patterns.Add(new() { Y = 1 }, new StayablesImmutable(5, new int[] { 0, 3, 5 }));
+        patterns.Add(new() { Y = 2 }, new StayablesImmutable(1)); 
+        patterns.Add(new() { Y = 3, X = 1 }, new StayablesImmutable());
+        patterns.Add(new() { Y = 4, X = -4 }, new StayablesImmutable(5, new int[] { 3 }));
+        patterns.Add(new() { Y = 5, X = -3 }, new StayablesImmutable(3, new int[] { 0 }));
+        patterns.Add(new() { Y = 3, X = -4 }, new StayablesImmutable(1));
 
 
         All(patterns, center);
-        Stayables(patterns, center);
     }
 
     #region Методы
