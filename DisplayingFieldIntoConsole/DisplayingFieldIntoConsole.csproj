@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\HOMM parody MovementAbilities\MovementAbilities.csproj" />
+    <ProjectReference Include="..\..\MovementAbilitiesLocal\MovementAbilitiesLocal\MovementAbilitiesLocal.csproj" />
   </ItemGroup>
 
 </Project>
