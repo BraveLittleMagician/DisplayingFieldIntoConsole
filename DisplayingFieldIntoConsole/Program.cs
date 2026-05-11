@@ -5,15 +5,14 @@
         Piece pawn = new();
 
         RelativeArea<Axes2D> area = new();
-        var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
 
         All(area);
         All(area, true);
 
+        var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
+        pawn.Movements.Add(combined);
         RelativeArea<Axes2D> modifierOfArea = new();
         IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
-
-        pawn.Movements.Add(combined);
         if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
             movement.Modifiers.Add(modifier, isAttack: false);
     }
