@@ -2,77 +2,64 @@
 {
     public static void Main()
     {
-        SetFieldParameters(11, 11, 0, 0);
-        var center = AutoCenterSquare();
-
         Piece pawn = new();
 
         RelativeArea<Axes2D> area = new();
-        var movementComb = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
+        var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
+
+        All(area);
+        All(area, true);
 
         RelativeArea<Axes2D> modifierOfArea = new();
         IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
 
-        pawn.Movements.Add(movementComb);
+        pawn.Movements.Add(combined);
         if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
             movement.Modifiers.Add(modifier, isAttack: false);
-
-
     }
 
     #region Методы
 
     private static byte _x, _y, _z, _w;
-    private static bool fieldCreated = false;
+    private static bool _fieldCreated = false;
+    private static Square _center = new();
 
-    private static void All(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
-    private static void Stayables(RelativeGraph<Square2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
-    private static void All(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
-    private static void Stayables(RelativeArea<Axes2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
-    private static void All(RelativePatterns<Offset2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsAll);
-    private static void Stayables(RelativePatterns<Offset2D> relative, Square center) => DrawField(relative.GetEnumerator(center).PositionsStayables);
-    private static void SetFieldParameters(byte x, byte y, byte z, byte w)
+    private static void All<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool log = false) where TSelf : notnull, new() where TPosition : struct
+    { 
+        if (log) LogField(r, true);
+        else DrawField(r, true);
+    }
+    private static void Stayables<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool log = false) where TSelf : notnull, new() where TPosition : struct
     {
-        if (x == 0 || y == 0)
+        if (log) LogField(r, false);
+        else DrawField(r, false);
+    }
+    private static void DrawField<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool all) where TSelf : notnull, new() where TPosition : struct
+    {
+        if (!_fieldCreated) MakeField();
+        Console.WriteLine();
+        if (r is ISequence<Square, TSelf> sequence)
         {
-            Console.WriteLine("Поле пустое (x или y равно 0)");
-            return;
+            if (all)
+                DrawField(sequence.GetEnumerator(_center).PositionsAll);
+            else
+                DrawField(sequence.GetEnumerator(_center).PositionsStayables);
         }
-        if (!ValidateDimensions(_x, _y, _z, _w))
+    }
+    private static void LogField<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool all) where TSelf : notnull, new() where TPosition : struct
+    {
+        if (!_fieldCreated) MakeField();
+        Console.WriteLine();
+        if (r is ISequence<Square, TSelf> sequence)
         {
-            Console.WriteLine("Недопустимая комманда: нули могут быть только в конце. Примеры: (4,2,0,0) допустимо, (4,0,2,0) недопустимо.");
-            return;
-        }
-        _x = x;
-        _y = y;
-        _z = z;
-        _w = w;
-        fieldCreated = true;
-        static bool ValidateDimensions(byte x, byte y, byte z, byte w)
-        {
-            var array = new byte[4] { x, y, z, w };
-
-            for (int i = 0; i < array.Length; i++)
-            {
-                if (array[i] == 0)
-                {
-                    for (int j = i + 1; j < array.Length; j++)
-                    {
-                        if (array[j] != 0)
-                            return false;
-                    }
-                }
-            }
-
-            return true;
+            if (all)
+                LogField(sequence.GetEnumerator(_center).PositionsAll);
+            else
+                LogField(sequence.GetEnumerator(_center).PositionsStayables);
         }
     }
     private static void DrawField(Dictionary<Square, Stayable> squares)
     {
-        if (!fieldCreated) return;
-
-        Console.WriteLine();
-
         if (_z == 0 && _w == 0)
             Draw2DSlice(0, 0, squares.Where(p => p.Key.W == 0 && p.Key.Z == 0).ToDictionary(p => p.Key, p => p.Value));
         else
@@ -133,8 +120,7 @@
     }
     private static void DrawField(List<Square> squares)
     {
-        if (!fieldCreated) return;
-
+        if (!_fieldCreated) MakeField();
         Console.WriteLine();
 
         if (_z == 0 && _w == 0)
@@ -195,14 +181,17 @@
             }
         }
     }
-    private static Square AutoCenterSquare()
+    private static void LogField(Dictionary<Square, Stayable> squares) 
     {
-        return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
+        foreach (var s in squares)
+            Console.WriteLine($"    {s}");
     }
-
-
-    #region LogPositions
-    public static void LogPositions(Piece piece, bool onlyMovement = true)
+    private static void LogField(List<Square> squares) 
+    {
+        foreach (var s in squares)
+            Console.WriteLine($"    {s}");
+    }
+    private static void LogPositions(Piece piece, bool onlyMovement = true)
     {
         int n = 1;
         foreach (var m in piece.Movements.All)
@@ -223,8 +212,13 @@
         if (n == 1)
             Console.WriteLine($"Нет перемещений");
     }
-    public static void LogCanDisplace(Square[] pathArray, Piece piece) => LogCan(new PathSquare(pathArray), piece);
-    public static void LogCanDisplace(int[] pathArray, Piece piece) => LogCan(new PathInt(pathArray), piece);
+    private static Square AutoCenterSquare()
+    {
+        return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
+    }
+
+    private static void LogCanDisplace(Square[] pathArray, Piece piece) => LogCan(new PathSquare(pathArray), piece);
+    private static void LogCanDisplace(int[] pathArray, Piece piece) => LogCan(new PathInt(pathArray), piece);
     private static void LogCan<T>(Path<T> path, Piece piece) where T : struct
     {
         if (piece.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
@@ -233,6 +227,46 @@
             Console.WriteLine($"\nМожно ли двигаться по пути: {path}? {result}");
         }
     }
-    #endregion
+    private static void SetFieldParameters(byte x, byte y, byte z, byte w)
+    {
+        if (x == 0 || y == 0)
+        {
+            Console.WriteLine("Поле пустое (x или y равно 0)");
+            return;
+        }
+        if (!ValidateDimensions(_x, _y, _z, _w))
+        {
+            Console.WriteLine("Недопустимая комманда: нули могут быть только в конце. Примеры: (4,2,0,0) допустимо, (4,0,2,0) недопустимо.");
+            return;
+        }
+        _x = x;
+        _y = y;
+        _z = z;
+        _w = w;
+        _fieldCreated = true;
+        static bool ValidateDimensions(byte x, byte y, byte z, byte w)
+        {
+            var array = new byte[4] { x, y, z, w };
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                if (array[i] == 0)
+                {
+                    for (int j = i + 1; j < array.Length; j++)
+                    {
+                        if (array[j] != 0)
+                            return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+    }
+    private static void MakeField()
+    {
+        SetFieldParameters(11, 11, 0, 0);
+        _center = AutoCenterSquare();
+    }
     #endregion
 }
