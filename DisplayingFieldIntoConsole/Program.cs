@@ -3,18 +3,21 @@
     public static void Main()
     {
         Piece pawn = new();
-
+        
         RelativeArea<Axes2D> area = new();
-
+        area = area.WithIncreasedRadius();
+        area = area.WithAddedStayable(2);
         All(area);
         All(area, true);
-
+        
         var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
         pawn.Movements.Add(combined);
         RelativeArea<Axes2D> modifierOfArea = new();
         IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
         if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
             movement.Modifiers.Add(modifier, isAttack: false);
+
+        All(pawn);
     }
 
     #region Методы
@@ -33,6 +36,7 @@
         if (log) LogField(r, false);
         else DrawField(r, false);
     }
+
     private static void DrawField<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool all) where TSelf : notnull, new() where TPosition : struct
     {
         if (!_fieldCreated) MakeField();
@@ -190,21 +194,59 @@
         foreach (var s in squares)
             Console.WriteLine($"    {s}");
     }
-    private static void LogPositions(Piece piece, bool onlyMovement = true)
+
+    private static void All(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = false)
+    {
+        if (log)
+            LogPositions(piece, fromZero ? Square.Zero : _center, onlyMovement);
+        else
+        {
+            if (!fromZero)
+            {
+                if (!_fieldCreated) MakeField();
+                DrawPositions(piece, _center, onlyMovement);
+            }
+            else
+                DrawPositions(piece, Square.Zero, onlyMovement);
+        }
+    }
+
+    private static void LogPositions(Piece piece, Square center, bool onlyMovement = true)
     {
         int n = 1;
         foreach (var m in piece.Movements.All)
         {
             Console.WriteLine($"\nПеремещение #{n}:");
             Console.WriteLine("Квадраты перемещений:");
-            foreach (var s in m.GetPositions(Square.Zero, false))
-                Console.WriteLine($"    {s}");
+            foreach (var s in m.GetPositions(center, false))
+                Console.WriteLine($"[{s}]");
 
             if (!onlyMovement)
             {
                 Console.WriteLine("\nКвадраты атаки:");
-                foreach (var s in m.GetPositions(Square.Zero, true))
-                    Console.WriteLine($"    {s}");
+                foreach (var s in m.GetPositions(center, true))
+                    Console.WriteLine($"[{s}]");
+            }
+            n++;
+        }
+        if (n == 1)
+            Console.WriteLine($"Нет перемещений");
+    }
+    private static void DrawPositions(Piece piece, Square center, bool onlyMovement = true)
+    {
+        int n = 1;
+        foreach (var m in piece.Movements.All)
+        {
+            Console.WriteLine($"\nПеремещение #{n}:");
+            Console.WriteLine("Квадраты перемещений:");
+            foreach (var s in m.GetPositions(center, false))
+                Console.WriteLine($"[{s}]");
+
+            if (!onlyMovement)
+            {
+                Console.WriteLine("\nКвадраты атаки:");
+                foreach (var s in m.GetPositions(center, true))
+                    Console.WriteLine($"[{s}]");
             }
             n++;
         }
