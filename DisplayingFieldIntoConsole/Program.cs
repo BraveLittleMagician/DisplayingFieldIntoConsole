@@ -5,15 +5,24 @@
         Piece pawn = new();
 
         RelativeArea<Axes2D> area = new();
-        All(area);
-
         var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
         pawn.Movements.Add(combined);
+        
         RelativeArea<Axes2D> modifierOfArea = new();
+        modifierOfArea = modifierOfArea.WithIncreasedRadius();
+        modifierOfArea = modifierOfArea.WithIncreasedRadius();
         IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
+        
+        Console.WriteLine("Пешка:");
+        All(pawn);
+
+        Console.WriteLine("Модификатор:");
+        All(modifierOfArea);
+
         if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
             movement.Modifiers.Add(modifier, isAttack: false);
 
+        Console.WriteLine("Пешка с модификатором:");
         All(pawn);
     }
 
@@ -192,7 +201,7 @@
             Console.WriteLine($"    {s}");
     }
 
-    private static void All(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = false)
+    private static void All(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = true)
     {
         if (log)
             LogField(piece, fromZero ? Square.Zero : _center, onlyMovement);
@@ -207,7 +216,7 @@
                 DrawField(piece, Square.Zero, false, onlyMovement);
         }
     }
-    private static void Stays(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = false)
+    private static void Stays(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = true)
     {
         if (log)
             LogField(piece, fromZero ? Square.Zero : _center, true, onlyMovement);
@@ -245,12 +254,12 @@
                 Console.WriteLine("\nКвадраты атаки:");
                 if (stayables)
                 {
-                    foreach (var s in m.GetStayables(center, false))
+                    foreach (var s in m.GetStayables(center, true))
                         Console.WriteLine($"[{s}]");
                 }
                 else
                 {
-                    foreach (var s in m.GetPositions(center, false))
+                    foreach (var s in m.GetPositions(center, true))
                         Console.WriteLine($"[{s}]");
                 }
             }
@@ -269,13 +278,13 @@
             if (stayables)
                 DrawField(m.GetStayables(center, false));
             else
-                DrawField(m.GetPositions(center, true));
+                DrawField(m.GetPositions(center, false));
 
             if (!onlyMovement)
             {
                 Console.WriteLine("\nКвадраты атаки:");
                 if (stayables)
-                    DrawField(m.GetStayables(center, false));
+                    DrawField(m.GetStayables(center, true));
                 else
                     DrawField(m.GetPositions(center, true));
             }
@@ -283,12 +292,6 @@
         }
         if (n == 1)
             Console.WriteLine($"Нет перемещений");
-    }
-
-
-    private static Square AutoCenterSquare()
-    {
-        return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
     }
 
     private static void LogCanDisplace(Square[] pathArray, Piece piece) => LogCan(new PathSquare(pathArray), piece);
@@ -341,6 +344,11 @@
     {
         SetFieldParameters(11, 11, 0, 0);
         _center = AutoCenterSquare();
+    }
+
+    private static Square AutoCenterSquare()
+    {
+        return new Square() { X = (_x - 1) / 2, Y = (_y - 1) / 2, Z = (_z - 1) / 2, W = (_w - 1) / 2 };
     }
     #endregion
 }
