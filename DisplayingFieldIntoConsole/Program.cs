@@ -5,13 +5,16 @@
         Piece pawn = new();
 
         RelativeArea<Axes2D> area = new();
+        area = area.WithIncreasedRadius();
+        area = area.WithAddedStayable(2);
         var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
         pawn.Movements.Add(combined);
         
+
         RelativeArea<Axes2D> modifierOfArea = new();
         modifierOfArea = modifierOfArea.WithIncreasedRadius();
-        modifierOfArea = modifierOfArea.WithIncreasedRadius();
-        IncreaserOfArea<Axes2D> modifier = new(modifierOfArea);
+        modifierOfArea = modifierOfArea.WithAddedStayable(1);
+        MaskOfArea<Axes2D> modifier = new(modifierOfArea);
         
         Console.WriteLine("Пешка:");
         All(pawn);
