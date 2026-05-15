@@ -3,7 +3,7 @@
     public static void Main()
     {
         Piece pawn = new();
-        
+        /*
         RelativeArea<Axes2D> area = new();
         area = area.WithIncreasedRadius();
         area = area.WithAddedStayable(2);
@@ -28,7 +28,7 @@
         Console.WriteLine("Пешка с модификатором:");
         All(pawn);
         
-
+        */
         OneLevelVariants<Offset2D> variants = new ();
     }
 
