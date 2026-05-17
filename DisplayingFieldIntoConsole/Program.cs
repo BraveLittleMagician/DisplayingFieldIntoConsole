@@ -22,7 +22,7 @@
         Console.WriteLine("Модификатор: ");
         All(modifierOfPatterns);
 
-        IncreaserOfPatterns<Offset2D> modifier1 = new(modifierOfPatterns);
+        AdderOfPatterns<Offset2D> modifier1 = new(modifierOfPatterns);
         if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement1))
             movement1.Modifiers.Add(modifier1, isAttack: false);
 
