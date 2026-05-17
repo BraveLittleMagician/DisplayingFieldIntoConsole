@@ -2,32 +2,43 @@
 {
     public static void Main()
     {
-        var right = new Offset2D { X = Offset.One, Y = Offset.Zero };
+        var left = new Offset2D { X = Offset.MinusOne };
+        var right = new Offset2D { X = Offset.One };
         var rightUp = new Offset2D { X = Offset.One, Y = Offset.One };
-        var up = new Offset2D { X = Offset.Zero, Y = Offset.One };
+        var up = new Offset2D { Y = Offset.One };
 
         var patterns = new RelativePatterns<Offset2D>(right);
-
         patterns = patterns.AddOffset(right, 0, rightUp, Stayable.Stay);
         patterns = patterns.AddLevel(right, up, Stayable.Stay);
 
-        var enumerator = patterns.GetEnumerator(new Square { X = 5, Y = 5 });
+        var combined1 = new MovementCombined<RelativePatterns<Offset2D>, RoomT<Square>, Square>(patterns);
+        Piece pawn = new();
+        pawn.Movements.Add(combined1);
 
+        Console.WriteLine("Пешка: ");
+        All(pawn);
+
+        RelativePatterns<Offset2D> modifierOfPatterns = new RelativePatterns<Offset2D>(left).AddPattern(right, Stayable.Stay);
+        Console.WriteLine("Модификатор: ");
+        All(modifierOfPatterns);
+
+        IncreaserOfPatterns<Offset2D> modifier1 = new(modifierOfPatterns);
+        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement1))
+            movement1.Modifiers.Add(modifier1, isAttack: false);
+
+        Console.WriteLine("Пешка с модификатором:");
+        All(pawn);
+
+        var enumerator = patterns.GetEnumerator(_center);
         var path = new PathSquare(new Square[]
         {
-            new () { X = 5, Y = 5 },
-            new () { X = 6, Y = 6 },
-            new () { X = 6, Y = 7 }
+            _center,
+            _center + new Square { X = 1, Y = 1 },
+            _center + new Square { X = 1, Y = 2 }
         });
 
         bool canMove = enumerator.CanMoveTo(path);
         Console.WriteLine($"Можно ли двигаться по пути: {canMove}");
-
-        All(patterns);
-
-        Console.WriteLine("\nВсе достижимые позиции со статусами:");
-        foreach (var kv in enumerator.PositionsAll)
-            Console.WriteLine($"{kv.Key} -> {kv.Value}");
     }
 
     #region Методы
