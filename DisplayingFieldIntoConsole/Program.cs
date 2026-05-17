@@ -2,18 +2,32 @@
 {
     public static void Main()
     {
-        var right = new Offset2D { X = Offset.One };
-        var rightUp = new Offset2D() { X = Offset.One, Y = Offset.One };
+        var right = new Offset2D { X = Offset.One, Y = Offset.Zero };
+        var rightUp = new Offset2D { X = Offset.One, Y = Offset.One };
+        var up = new Offset2D { X = Offset.Zero, Y = Offset.One };
+
         var patterns = new RelativePatterns<Offset2D>(right);
 
         patterns = patterns.AddOffset(right, 0, rightUp, Stayable.Stay);
+        patterns = patterns.AddLevel(right, up, Stayable.Stay);
 
-        var enumerator = patterns.GetEnumerator(new() { X = 5, Y = 5 });
+        var enumerator = patterns.GetEnumerator(new Square { X = 5, Y = 5 });
 
-        var path = new PathSquare(new Square[] { new() { X = 5, Y = 5 }, new() { X = 6, Y = 6 }, new() { X = 6, Y = 7 } });
-        All(patterns);
+        var path = new PathSquare(new Square[]
+        {
+            new () { X = 5, Y = 5 },
+            new () { X = 6, Y = 6 },
+            new () { X = 6, Y = 7 }
+        });
+
         bool canMove = enumerator.CanMoveTo(path);
-        Console.WriteLine(canMove);
+        Console.WriteLine($"Можно ли двигаться по пути: {canMove}");
+
+        All(patterns);
+
+        Console.WriteLine("\nВсе достижимые позиции со статусами:");
+        foreach (var kv in enumerator.PositionsAll)
+            Console.WriteLine($"{kv.Key} -> {kv.Value}");
     }
 
     #region Методы
