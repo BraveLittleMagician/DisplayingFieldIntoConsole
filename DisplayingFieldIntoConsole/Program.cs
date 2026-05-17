@@ -2,48 +2,18 @@
 {
     public static void Main()
     {
-        Piece pawn = new();
-
-        /*
-        RelativeArea<Axes2D> move1 = new();
-        move1 = move1.WithIncreasedRadius();
-        move1 = move1.WithAddedStayable(2);
-        var combined1 = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(move1);
-        pawn.Movements.Add(combined1);
-        
-
-        RelativeArea<Axes2D> modifierOfMove1 = new();
-        modifierOfMove1 = modifierOfMove1.WithIncreasedRadius();
-        modifierOfMove1 = modifierOfMove1.WithAddedStayable(1);
-        MaskOfArea<Axes2D> modifier1 = new(modifierOfMove1);
-        
-        Console.WriteLine("Пешка:");
-        All(pawn);
-
-        Console.WriteLine("Модификатор:");
-        All(modifierOfMove1);
-
-        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement1))
-            movement1.Modifiers.Add(modifier1, isAttack: false);
-
-        Console.WriteLine("Пешка с модификатором:");
-        All(pawn);
-        */
-
-        var leftUp = new Offset2D() { X = Offset.MinusOne, Y = Offset.One };
+        var right = new Offset2D { X = Offset.One };
         var rightUp = new Offset2D() { X = Offset.One, Y = Offset.One };
+        var patterns = new RelativePatterns<Offset2D>(right);
 
-        RelativePatterns<Offset2D> move2 = new(leftUp);
-        move2 = move2.AddOffset(leftUp, 0, rightUp, Stayable.Stay);
-        move2 = move2.AddLevel(leftUp, leftUp, Stayable.Stay);
+        patterns = patterns.AddOffset(right, 0, rightUp, Stayable.Stay);
 
-        var combined2 = new MovementCombined<RelativePatterns<Offset2D>, RoomT<Square>, Square>(move2);
-        pawn.Movements.Add(combined2);
+        var enumerator = patterns.GetEnumerator(new() { X = 5, Y = 5 });
 
-        Console.WriteLine("Пешка:");
-        All(pawn, log: true);
-        All(pawn);
-
+        var path = new PathSquare(new Square[] { new() { X = 5, Y = 5 }, new() { X = 6, Y = 6 }, new() { X = 6, Y = 7 } });
+        All(patterns);
+        bool canMove = enumerator.CanMoveTo(path);
+        Console.WriteLine(canMove);
     }
 
     #region Методы
