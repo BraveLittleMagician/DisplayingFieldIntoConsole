@@ -3,33 +3,47 @@
     public static void Main()
     {
         Piece pawn = new();
+
         /*
-        RelativeArea<Axes2D> area = new();
-        area = area.WithIncreasedRadius();
-        area = area.WithAddedStayable(2);
-        var combined = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(area);
-        pawn.Movements.Add(combined);
+        RelativeArea<Axes2D> move1 = new();
+        move1 = move1.WithIncreasedRadius();
+        move1 = move1.WithAddedStayable(2);
+        var combined1 = new MovementCombined<RelativeArea<Axes2D>, RoomT<Square>, Square>(move1);
+        pawn.Movements.Add(combined1);
         
 
-        RelativeArea<Axes2D> modifierOfArea = new();
-        modifierOfArea = modifierOfArea.WithIncreasedRadius();
-        modifierOfArea = modifierOfArea.WithAddedStayable(1);
-        MaskOfArea<Axes2D> modifier = new(modifierOfArea);
+        RelativeArea<Axes2D> modifierOfMove1 = new();
+        modifierOfMove1 = modifierOfMove1.WithIncreasedRadius();
+        modifierOfMove1 = modifierOfMove1.WithAddedStayable(1);
+        MaskOfArea<Axes2D> modifier1 = new(modifierOfMove1);
         
         Console.WriteLine("Пешка:");
         All(pawn);
 
         Console.WriteLine("Модификатор:");
-        All(modifierOfArea);
+        All(modifierOfMove1);
 
-        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement))
-            movement.Modifiers.Add(modifier, isAttack: false);
+        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement1))
+            movement1.Modifiers.Add(modifier1, isAttack: false);
 
         Console.WriteLine("Пешка с модификатором:");
         All(pawn);
-        
         */
-        OneLevelVariants<Offset2D> variants = new ();
+
+        var leftUp = new Offset2D() { X = Offset.MinusOne, Y = Offset.One };
+        var rightUp = new Offset2D() { X = Offset.One, Y = Offset.One };
+
+        RelativePatterns<Offset2D> move2 = new(leftUp);
+        move2 = move2.AddOffset(leftUp, 0, rightUp, Stayable.Stay);
+        move2 = move2.AddLevel(leftUp, leftUp, Stayable.Stay);
+
+        var combined2 = new MovementCombined<RelativePatterns<Offset2D>, RoomT<Square>, Square>(move2);
+        pawn.Movements.Add(combined2);
+
+        Console.WriteLine("Пешка:");
+        All(pawn, log: true);
+        All(pawn);
+
     }
 
     #region Методы
@@ -210,7 +224,15 @@
     private static void All(Piece piece, bool log = false, bool fromZero = false, bool onlyMovement = true)
     {
         if (log)
-            LogField(piece, fromZero ? Square.Zero : _center, onlyMovement);
+        {
+            if (fromZero)
+                LogField(piece, Square.Zero, onlyMovement);
+            else
+            {
+                if (!_fieldCreated) MakeField();
+                LogField(piece, _center, onlyMovement);
+            }
+        }
         else
         {
             if (!fromZero)
