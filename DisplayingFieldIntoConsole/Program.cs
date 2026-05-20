@@ -8,7 +8,22 @@
             .WithIncreasedRadius()  // Length=4
             .WithIncreasedRadius(); // Length=5
 
+        area = area.WithAddedStayable(5).WithAddedStayable(4).WithAddedStayable(3).WithAddedStayable(2);
+
+        var mask = RelativeArea<Axes2D>.Create(ImmutableHashSet.Create(0, 2, 4), false, 5);
+        var modifier = new MaskOfArea<Axes2D>(mask);
+        var result = modifier.Apply(area);
+
+        Console.WriteLine("зона");
         All(area);
+        Console.WriteLine("маска");
+        All(mask);
+        Console.WriteLine("зона с маской");
+        All(result);
+
+        Console.WriteLine(result.Length == 5);
+        foreach (var i in result.Stayables)
+            Console.WriteLine($"{i}");
     }
 
     #region Методы
