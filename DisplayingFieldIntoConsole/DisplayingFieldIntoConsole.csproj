@@ -11,4 +11,8 @@
     <ProjectReference Include="..\..\MovementAbilitiesLocal\MovementAbilitiesLocal\MovementAbilitiesLocal.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Using Include="System.Collections.Immutable" />
+  </ItemGroup>
+
 </Project>

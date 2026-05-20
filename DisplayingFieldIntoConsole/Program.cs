@@ -2,43 +2,13 @@
 {
     public static void Main()
     {
-        var left = new Offset2D { X = Offset.MinusOne };
-        var right = new Offset2D { X = Offset.One };
-        var rightUp = new Offset2D { X = Offset.One, Y = Offset.One };
-        var up = new Offset2D { Y = Offset.One };
+        var area = new RelativeArea<Axes2D>()
+            .WithIncreasedRadius()  // Length=2
+            .WithIncreasedRadius()  // Length=3
+            .WithIncreasedRadius()  // Length=4
+            .WithIncreasedRadius(); // Length=5
 
-        var patterns = new RelativePatterns<Offset2D>(right);
-        patterns = patterns.AddOffset(right, 0, rightUp, Stayable.Stay);
-        patterns = patterns.AddLevel(right, up, Stayable.Stay);
-
-        var combined1 = new MovementCombined<RelativePatterns<Offset2D>, RoomT<Square>, Square>(patterns);
-        Piece pawn = new();
-        pawn.Movements.Add(combined1);
-
-        Console.WriteLine("Пешка: ");
-        All(pawn);
-
-        RelativePatterns<Offset2D> modifierOfPatterns = new RelativePatterns<Offset2D>(left).AddPattern(right, Stayable.Stay);
-        Console.WriteLine("Модификатор: ");
-        All(modifierOfPatterns);
-
-        AdderOfPatterns<Offset2D> modifier1 = new(modifierOfPatterns);
-        if (pawn.Movements.TryToGet(typeof(RoomT<Square>), out var movement1))
-            movement1.Modifiers.Add(modifier1, isAttack: false);
-
-        Console.WriteLine("Пешка с модификатором:");
-        All(pawn);
-
-        var enumerator = patterns.GetEnumerator(_center);
-        var path = new PathSquare(new Square[]
-        {
-            _center,
-            _center + new Square { X = 1, Y = 1 },
-            _center + new Square { X = 1, Y = 2 }
-        });
-
-        bool canMove = enumerator.CanMoveTo(path);
-        Console.WriteLine($"Можно ли двигаться по пути: {canMove}");
+        All(area);
     }
 
     #region Методы
@@ -127,12 +97,12 @@
                             max = square > max ? square : max;
                         }
                     }
-                    Console.Write(symbol + " ");
+                    Console.Write($"{symbol} ");
                 }
                 Console.WriteLine();
             }
             string bottom = "".PadLeft(3, ' ')[..3].PadRight(4, ' ')[..4];
-            for (byte currentX = 0; currentX < _x; currentX++) bottom += $"{currentX} ";
+            for (byte currentX = 0; currentX < _x; currentX++) bottom += $"{currentX} "[..2];
             Console.WriteLine(bottom);
             Console.WriteLine();
             if (marked)
@@ -365,7 +335,7 @@
     }
     private static void MakeField()
     {
-        SetFieldParameters(11, 11, 0, 0);
+        SetFieldParameters(13, 13, 0, 0);
         _center = AutoCenterSquare();
     }
 
