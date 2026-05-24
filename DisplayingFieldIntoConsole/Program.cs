@@ -3,10 +3,10 @@
     public static void Main()
     {
         var area = new RelativeArea<Axes2D>()
-            .WithIncreasedRadius()  // Length=2
-            .WithIncreasedRadius()  // Length=3
-            .WithIncreasedRadius()  // Length=4
-            .WithIncreasedRadius(); // Length=5
+                    .WithIncreasedRadius()  // Length=2
+                    .WithIncreasedRadius()  // Length=3
+                    .WithIncreasedRadius()  // Length=4
+                    .WithIncreasedRadius(); // Length=5
 
         area = area.WithAddedStayable(5).WithAddedStayable(4).WithAddedStayable(3).WithAddedStayable(2);
 
@@ -14,16 +14,16 @@
         var modifier = new MaskOfArea<Axes2D>(mask);
         var result = modifier.Apply(area);
 
-        Console.WriteLine("зона");
+        Console.WriteLine($"зона (длинна {area.Length})");
         All(area);
         Console.WriteLine("маска");
         All(mask);
         Console.WriteLine("зона с маской");
         All(result);
 
-        Console.WriteLine(result.Length == 5);
+        Console.Write($"Stayabels: ");
         foreach (var i in result.Stayables)
-            Console.WriteLine($"{i}");
+            Console.Write($"{i}");
     }
 
     #region Методы
