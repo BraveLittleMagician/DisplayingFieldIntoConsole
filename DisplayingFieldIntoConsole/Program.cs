@@ -2,28 +2,25 @@
 {
     public static void Main()
     {
-        var area = new RelativeArea<Axes2D>()
-                    .WithIncreasedRadius()  // Length=2
-                    .WithIncreasedRadius()  // Length=3
-                    .WithIncreasedRadius()  // Length=4
-                    .WithIncreasedRadius(); // Length=5
+        
+        RelativeGraph<Square2D> graph = new();
+        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 2 }));
 
-        area = area.WithAddedStayable(5).WithAddedStayable(4).WithAddedStayable(3).WithAddedStayable(2);
+        Console.WriteLine(graph.Count);
+        Console.WriteLine(graph.OriginNode);
+        Console.WriteLine(graph.Nodes.First() == graph.OriginNode);
 
-        var mask = RelativeArea<Axes2D>.Create(ImmutableHashSet.Create(0, 2, 4), false, 5);
-        var modifier = new MaskOfArea<Axes2D>(mask);
-        var result = modifier.Apply(area);
+        var start = new Square { X = 6, Y = 6 };
+        var enumerator = graph.GetEnumerator(start);
 
-        Console.WriteLine($"зона (длинна {area.Length})");
-        All(area);
-        Console.WriteLine("маска");
-        All(mask);
-        Console.WriteLine("зона с маской");
-        All(result);
+        Console.WriteLine($"Старт: {start}");
+        Console.WriteLine($"Contains (5,7,0,0)? {enumerator.PositionsAll.ContainsKey(new Square { X = 5, Y = 7 })}");
 
-        Console.Write($"Stayabels: ");
-        foreach (var i in result.Stayables)
-            Console.Write($"{i}");
+        foreach (var kvp in enumerator.PositionsAll)
+            Console.WriteLine($"{kvp.Key} -> {kvp.Value}");
+
+        All(graph);
     }
 
     #region Методы
