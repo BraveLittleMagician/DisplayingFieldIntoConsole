@@ -2,25 +2,38 @@
 {
     public static void Main()
     {
-        
         RelativeGraph<Square2D> graph = new();
-        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
-        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 2 }));
-
-        Console.WriteLine(graph.Count);
-        Console.WriteLine(graph.OriginNode);
-        Console.WriteLine(graph.Nodes.First() == graph.OriginNode);
+        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));       Output(graph);
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 2 }));   Output(graph);
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2 }));   Output(graph);
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2,3 })); Output(graph);
+        graph = graph.Add(new Square2D { X = -1, Y = 2 }, new StayablesImmutable(4));                    Output(graph);
+        graph = graph.Add(new Square2D { Y = 3 }, new StayablesImmutable(2));                            Output(graph);
+        graph = graph.Add(new Square2D { Y = 4 }, new StayablesImmutable(2, new int[] { 0 }));           Output(graph);
+        graph = graph.Add(new Square2D { Y = 5 }, new StayablesImmutable(2));                            Output(graph);
+        graph = graph.Add(new Square2D { Y = 6 }, new StayablesImmutable(1));                            Output(graph);
+        graph = graph.Add(new Square2D { X = -5, Y = 6 }, new StayablesImmutable(4));                    Output(graph);
+        graph = graph.Add(new Square2D { X = -4, Y = 5 }, new StayablesImmutable());                     Output(graph);
+        graph = graph.Add(new Square2D { X = -4, Y = 4 }, new StayablesImmutable());                     Output(graph);
+        graph = graph.Add(new Square2D { X = -4, Y = 3 }, new StayablesImmutable());                     Output(graph);
+        graph = graph.Add(new Square2D { X = -5, Y = 2 }, new StayablesImmutable());                     Output(graph);
+        graph = graph.Add(new Square2D { X = -4, Y = 2 }, new StayablesImmutable());                     Output(graph);
 
         var start = new Square { X = 6, Y = 6 };
         var enumerator = graph.GetEnumerator(start);
-
-        Console.WriteLine($"Старт: {start}");
-        Console.WriteLine($"Contains (5,7,0,0)? {enumerator.PositionsAll.ContainsKey(new Square { X = 5, Y = 7 })}");
 
         foreach (var kvp in enumerator.PositionsAll)
             Console.WriteLine($"{kvp.Key} -> {kvp.Value}");
 
         All(graph);
+    }
+
+    public static void Output(RelativeGraph<Square2D> graph) 
+    {
+        Console.WriteLine($"Total nodes: {graph.Count}");
+        foreach (var node in graph.Nodes)
+            Console.WriteLine(node);
+        Console.WriteLine();
     }
 
     #region Методы
