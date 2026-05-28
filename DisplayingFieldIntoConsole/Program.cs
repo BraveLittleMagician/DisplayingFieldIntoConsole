@@ -3,22 +3,9 @@
     public static void Main()
     {
         RelativeGraph<Square2D> graph = new();
-        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));       Output(graph);
-        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 2 }));   Output(graph);
-        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2 }));   Output(graph);
-        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2,3 })); Output(graph);
-        graph = graph.Add(new Square2D { X = -1, Y = 2 }, new StayablesImmutable(4));                    Output(graph);
-        graph = graph.Add(new Square2D { Y = 3 }, new StayablesImmutable(2));                            Output(graph);
-        graph = graph.Add(new Square2D { Y = 4 }, new StayablesImmutable(2, new int[] { 0 }));           Output(graph);
-        graph = graph.Add(new Square2D { Y = 5 }, new StayablesImmutable(2));                            Output(graph);
-        graph = graph.Add(new Square2D { Y = 6 }, new StayablesImmutable(1));                            Output(graph);
-        graph = graph.Add(new Square2D { X = -5, Y = 6 }, new StayablesImmutable(4));                    Output(graph);
-        graph = graph.Add(new Square2D { X = -4, Y = 5 }, new StayablesImmutable());                     Output(graph);
-        graph = graph.Add(new Square2D { X = -4, Y = 4 }, new StayablesImmutable());                     Output(graph);
-        graph = graph.Add(new Square2D { X = -4, Y = 3 }, new StayablesImmutable());                     Output(graph);
-        graph = graph.Add(new Square2D { X = -5, Y = 2 }, new StayablesImmutable());                     Output(graph);
-        graph = graph.Add(new Square2D { X = -4, Y = 2 }, new StayablesImmutable());                     Output(graph);
-
+        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 3 }));
+        
         var start = new Square { X = 6, Y = 6 };
         var enumerator = graph.GetEnumerator(start);
 
@@ -28,6 +15,12 @@
         All(graph);
     }
 
+    #region Методы
+
+    private static byte _x, _y, _z, _w;
+    private static bool _fieldCreated = false;
+    private static Square _center = new();
+
     public static void Output(RelativeGraph<Square2D> graph) 
     {
         Console.WriteLine($"Total nodes: {graph.Count}");
@@ -35,13 +28,6 @@
             Console.WriteLine(node);
         Console.WriteLine();
     }
-
-    #region Методы
-
-    private static byte _x, _y, _z, _w;
-    private static bool _fieldCreated = false;
-    private static Square _center = new();
-
     private static void All<TPosition, TSelf>(ISequence<TPosition, TSelf> r, bool log = false) where TSelf : notnull, new() where TPosition : struct
     {
         if (log) LogField(r, true);
@@ -109,7 +95,7 @@
                     char symbol = '.';
                     if (squares.TryGetValue(square, out var stayable))
                     {
-                        symbol = stayable == Stayable.Stay ? '+' : '-';
+                        symbol = stayable == Stayable.Stay ? '+' : '=';
                         if (!marked)
                         {
                             marked = true;
@@ -370,3 +356,23 @@
     }
     #endregion
 }
+
+/*
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 2 }));
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2 }));
+        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(4, new int[] { 2,3 }));
+        graph = graph.Add(new Square2D { X = -1, Y = 2 }, new StayablesImmutable(4));
+        graph = graph.Add(new Square2D { Y = 3 }, new StayablesImmutable(2));
+        graph = graph.Add(new Square2D { Y = 4 }, new StayablesImmutable(2, new int[] { 0 }));
+        graph = graph.Add(new Square2D { Y = 5 }, new StayablesImmutable(2));
+        graph = graph.Add(new Square2D { Y = 6 }, new StayablesImmutable(1));
+        graph = graph.Add(new Square2D { X = -5, Y = 6 }, new StayablesImmutable(4, new int[] { 0 }));
+        graph = graph.Add(new Square2D { X = -4, Y = 5 }, new StayablesImmutable());
+        graph = graph.Add(new Square2D { X = -4, Y = 4 }, new StayablesImmutable());
+        graph = graph.Add(new Square2D { X = -4, Y = 3 }, new StayablesImmutable());
+        graph = graph.Add(new Square2D { X = -5, Y = 2 }, new StayablesImmutable(0, new int[] { 0 }));
+        graph = graph.Add(new Square2D { X = -4, Y = 2 }, new StayablesImmutable(1));
+        graph = graph.Add(new Square2D { X = -5, Y = 1 }, new StayablesImmutable(2));
+        graph = graph.Add(new Square2D { X = -5, Y = 0 }, new StayablesImmutable(2, new int[] { 1 }));
+        graph = graph.Add(new Square2D { X = -5, Y = -1 }, new StayablesImmutable(3, new int[] { 1 }));
+*/
