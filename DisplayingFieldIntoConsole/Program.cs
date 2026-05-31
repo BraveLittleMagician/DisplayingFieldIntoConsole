@@ -5,14 +5,30 @@
         RelativeGraph<Square2D> graph = new();
         graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
         graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 3 }));
-        
-        var start = new Square { X = 6, Y = 6 };
-        var enumerator = graph.GetEnumerator(start);
-
-        foreach (var kvp in enumerator.PositionsAll)
-            Console.WriteLine($"{kvp.Key} -> {kvp.Value}");
-
+        graph = graph.Remove(new Square2D { Y = 1 }, 1);
         All(graph);
+        Console.WriteLine($"Всего узлов: {graph.Count}");
+        foreach (var node in graph.Nodes) Console.WriteLine(node);
+
+        RelativeGraph2<Square2D> graph2 = new();
+        graph2.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
+        graph2.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 3 }));
+        graph2.Remove(graph2.Nodes.Last());
+        All(graph2);
+        Console.WriteLine($"\nВсего узлов: {graph2.Count}");
+        foreach (var node in graph2.Nodes) Console.WriteLine(node);
+
+        /*
+        Console.WriteLine($"Всего узлов: {graph.Count}");
+        foreach (var node in graph.Nodes)
+            Console.WriteLine(node);
+        
+        Console.WriteLine($"\nВыполнил удаление.");
+        Console.WriteLine($"Всего узлов: {graph.Count}");
+        foreach (var node in graph.Nodes)
+            Console.WriteLine(node);
+        All(graph);
+        */
     }
 
     #region Методы
