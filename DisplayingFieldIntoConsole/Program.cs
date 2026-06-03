@@ -3,17 +3,12 @@
     public static void Main()
     {
         RelativeGraph<Square2D> graph = new();
-        graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
-        graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 3 }));
-        graph = graph.Add(new Square2D { Y = 2 }, new StayablesImmutable(1));
+        graph = graph.Add(new Square2D(), new StayablesImmutable(2, new int[] { 1 }));
         All(graph);
-        Console.WriteLine($"Всего узлов: {graph.Count}");
-        foreach (var node in graph.Nodes) Console.WriteLine(node);
-
-        graph = graph.Remove(new Square2D { Y = 1 }, 1);
-        All(graph);
-        Console.WriteLine($"Всего узлов: {graph.Count}");
-        foreach (var node in graph.Nodes) Console.WriteLine(node);
+        var enumer = graph.GetEnumerator(new Square() { X = 6, Y = 6 });
+        foreach (var pair in enumer.PositionsAll) Console.WriteLine(pair);
+        Console.WriteLine($"graph.Count: {graph.Count}");
+        Console.WriteLine($"graph.Nodes.First(): {graph.Nodes.First()}");
     }
 
     #region Методы
