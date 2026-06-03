@@ -3,7 +3,12 @@
     public static void Main()
     {
         RelativeGraph<Square2D> graph = new();
-        graph = graph.Add(new Square2D(), new StayablesImmutable(2, new int[] { 1 }));
+        graph = graph.Remove(new Square2D(), 1);
+        graph = graph.Add(new Square2D(), new StayablesImmutable(3, new int[] { 0,1,2,3}));
+        graph = graph.Remove(new Square2D(), 0);
+        graph = graph.Remove(new Square2D(), 1);
+
+        
         All(graph);
         var enumer = graph.GetEnumerator(new Square() { X = 6, Y = 6 });
         foreach (var pair in enumer.PositionsAll) Console.WriteLine(pair);
