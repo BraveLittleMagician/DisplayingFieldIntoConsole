@@ -5,6 +5,7 @@
         RelativeGraph<Square2D> graph = new();
         graph = graph.Add(new Square2D { X = -1 }, new StayablesImmutable(2, new int[] { 1, 2 }));
         graph = graph.Add(new Square2D { X = -1, Y = 1 }, new StayablesImmutable(3, new int[] { 3 }));
+        All(graph);
         graph = graph.Remove(new Square2D { Y = 1 }, 1);
         All(graph);
         Console.WriteLine($"Всего узлов: {graph.Count}");
