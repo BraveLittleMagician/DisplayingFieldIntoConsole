@@ -2,11 +2,11 @@
 {
     public static void Main()
     {
-        RelativeGraph<Square2D> graph = new(); Console.WriteLine("Создал"); All(graph); Console.WriteLine(graph);
-        graph.Add(new Square2D { X = -2 }, 4);           Console.WriteLine("Add(new Square2D { X = -2 }, 4)"); All(graph); Console.WriteLine(graph);
-        graph.Add(new Square2D { X = -2, Y = 1 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 1 }, 4)"); All(graph); Console.WriteLine(graph);
-        graph.Add(new Square2D { X = -2, Y = 2 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 2 }, 4)"); All(graph); Console.WriteLine(graph);
-        graph.Remove(new Square2D { X = -2, Y = 2});     Console.WriteLine("Remove(new Square2D { X = -2, Y =-1})"); All(graph); Console.WriteLine(graph);
+        RelativeGraph<Square2D> graph = new(); Console.WriteLine("Создал"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
+        graph.Add(new Square2D { X = -2 }, 4);           Console.WriteLine("Add(new Square2D { X = -2 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
+        graph.Add(new Square2D { X = -2, Y = 1 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 1 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
+        graph.Add(new Square2D { X = -2, Y = 2 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 2 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
+        graph.Remove(new Square2D { X = -2, Y = 2});     Console.WriteLine("Remove(new Square2D { X = -2, Y =-1})"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
     }
 
     #region Методы
