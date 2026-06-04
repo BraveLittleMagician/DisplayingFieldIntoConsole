@@ -3,10 +3,35 @@
     public static void Main()
     {
         RelativeGraph<Square2D> graph = new(); Console.WriteLine("Создал"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
-        graph.Add(new Square2D { X = -2 }, 4);        Console.WriteLine("Add(new Square2D { X = -2 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
-        graph.Add(new Square2D { X = -2, Y = 1 }, 4); Console.WriteLine("Add(new Square2D { X = -2, Y = 1 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
-        graph.Add(new Square2D { X = -2, Y = 2 }, 4); Console.WriteLine("Add(new Square2D { X = -2, Y = 2 }, 4)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
-        graph.Remove(new Square2D { X = -2, Y = 2});  Console.WriteLine("Remove(new Square2D { X = -2, Y = 2}, 1)"); All(graph); Console.WriteLine($"{graph}\n---------------------------");
+        graph.Add(new Square2D { X = -1 }, 2);        Console.WriteLine("Add(new Square2D { X = -1}, 2)"); All(graph);
+        graph.Add(new Square2D { X = -1, Y = 1 }, 3, new int[] { 2 }); Console.WriteLine("Add(new Square2D { X = -1, Y = 1 }, 3, new int[] { 2 })"); All(graph);
+        graph.Add(new Square2D { X = -1, Y = 1 }, 4, new int[] { 2 }); Console.WriteLine("Add(new Square2D { X = -1, Y = 1 }, 4, new int[] { 2 })"); All(graph);
+        graph.Add(new Square2D { X = -1, Y = 1 }, 4, new int[] { 2, 3 }); Console.WriteLine("Add(new Square2D { X = -1, Y = 1 }, 4, new int[] { 2,3 })"); All(graph);
+        graph.Add(new Square2D { X = -1, Y = 2 }, 4); Console.WriteLine("Add(new Square2D { X = -1, Y = 2 }, 4)"); All(graph);
+        graph.Add(new Square2D { Y = 3 }, 2); Console.WriteLine("Add(new Square2D { Y = 3 }, 2)"); All(graph);
+        graph.Add(new Square2D { Y = 4 }, 2, new int[] { 0 }); Console.WriteLine("Add(new Square2D { Y = 4 }, 2, new int[] { 0 })"); All(graph);
+        graph.Add(new Square2D { Y = 5 }, 2); Console.WriteLine("Add(new Square2D { Y = 5 }, 2)"); All(graph);
+        graph.Add(new Square2D { Y = 6 }, 1); Console.WriteLine("Add(new Square2D { Y = 6 }, 1)"); All(graph);
+        graph.Add(new Square2D { X = -5, Y = 6 }, 4, new int[] { 0 }); Console.WriteLine("Add(new Square2D { X = -5, Y = 6 }, 4, new int[] { 0 })"); All(graph);
+        graph.Add(new Square2D { X = -4, Y = 5 }); Console.WriteLine("Add(new Square2D { X = -4, Y = 5 })"); All(graph);
+        graph.Add(new Square2D { X = -4, Y = 4 }); Console.WriteLine("Add(new Square2D { X = -4, Y = 4 })"); All(graph);
+        graph.Add(new Square2D { X = -4, Y = 3 }); Console.WriteLine("Add(new Square2D { X = -4, Y = 3 })"); All(graph);
+        graph.Add(new Square2D { X = -5, Y = 2 }, 0, new int[] { 0 }); Console.WriteLine("Add(new Square2D { X = -5, Y = 2 }, 0, new int[] { 0 })"); All(graph);
+        graph.Add(new Square2D { X = -4, Y = 2 }, 1); Console.WriteLine("Add(new Square2D { X = -4, Y = 2 }, 1)"); All(graph);
+        graph.Add(new Square2D { X = -4, Y = 2 }, 1); Console.WriteLine("Add(new Square2D { X = -4, Y = 2 }, 1)"); All(graph);
+        graph.Add(new Square2D { X = -5, Y = 1 }, 2); Console.WriteLine("Add(new Square2D { X = -5, Y = 1 }, 2)"); All(graph);
+        graph.Add(new Square2D { X = -5, Y = 0 }, 2, new int[] { 1 }); Console.WriteLine("Add(new Square2D { X = -5, Y = 0 }, 2, new int[] { 1 })"); All(graph);
+        graph.Add(new Square2D { X = -5, Y = -1 }, 3, new int[] { 1 }); Console.WriteLine("Add(new Square2D { X = -5, Y = -1}, 3, new int[] { 1 })"); All(graph);
+
+        graph.Remove(new Square2D { X = -1, Y = 2 }, 1); Console.WriteLine("Remove(new Square2D { X = -1, Y = 2}, 1)"); All(graph);
+        graph.Remove(new Square2D { X = 2, Y = 2 }, 1); Console.WriteLine("Remove(new Square2D { X = 2, Y = 2}, 1)"); All(graph);
+        graph.Remove(new Square2D { X = 1, Y = 1 }); Console.WriteLine("Remove(new Square2D { X = 1, Y = 1})"); All(graph);
+        graph.Remove(new Square2D { X = -4, Y = 6 }); Console.WriteLine("Remove(new Square2D { X = -4, Y = 6})"); All(graph);
+        graph.Remove(new Square2D { X = -4, Y = 2 }, 1); Console.WriteLine("Remove(new Square2D { X = -4, Y = 2}, 1)"); All(graph);
+        graph.Remove(new Square2D { X = -4, Y = 1 }); Console.WriteLine("Remove(new Square2D { X = -4, Y = 1})"); All(graph);
+        graph.Remove(new Square2D { X = -4, Y = 0 }); Console.WriteLine("Remove(new Square2D { X = -4, Y = 0})"); All(graph);
+        graph.Remove(new Square2D { X = -5, Y = -1 }); Console.WriteLine("Remove(new Square2D { X = -5, Y =-1})"); All(graph); Console.WriteLine(graph);
+        graph.Remove(new Square2D { X = -2, Y = -1 }); Console.WriteLine("Remove(new Square2D { X = -2, Y =-1})"); All(graph); Console.WriteLine(graph);
     }
 
     #region Методы
