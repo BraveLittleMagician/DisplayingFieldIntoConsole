@@ -2,7 +2,7 @@
 {
     public static void Main()
     {
-        RelativeGraph2<Square2D> graph = new(); Console.WriteLine("Создал"); All(graph); Console.WriteLine(graph);
+        RelativeGraph<Square2D> graph = new(); Console.WriteLine("Создал"); All(graph); Console.WriteLine(graph);
         graph.Add(new Square2D { X = -2 }, 4);           Console.WriteLine("Add(new Square2D { X = -2 }, 4)"); All(graph); Console.WriteLine(graph);
         graph.Add(new Square2D { X = -2, Y = 1 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 1 }, 4)"); All(graph); Console.WriteLine(graph);
         graph.Add(new Square2D { X = -2, Y = 2 }, 4);    Console.WriteLine("Add(new Square2D { X = -2, Y = 2 }, 4)"); All(graph); Console.WriteLine(graph);
