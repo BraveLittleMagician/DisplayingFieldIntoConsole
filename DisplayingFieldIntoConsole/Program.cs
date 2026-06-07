@@ -2,7 +2,7 @@
 {
     public static void Main()
     {
-        RelativePattern<Offset2D> patterns = new(); Console.WriteLine("Создал"); 
+        RelativePattern<Offset2D> patterns = new(new Offset2D { X = 0 }); Console.WriteLine("Создал"); 
         Console.WriteLine($"{patterns}\n---------------------------");
     }
 
