@@ -2,10 +2,8 @@
 {
     public static void Main()
     {
-        Pattern<Offset2D> patterns = new(new Offset2D { X = Offset.One }); Console.WriteLine("Создал"); 
-        
 
-        Console.WriteLine($"{patterns}\n---------------------------");
+
     }
 
     #region Методы
