@@ -2,8 +2,8 @@
 {
     public static void Main()
     {
-
-
+        RelativeArea<Axes2D> area = new();
+        All(area);
     }
 
     #region Методы
