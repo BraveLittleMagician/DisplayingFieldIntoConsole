@@ -87,6 +87,8 @@ StaysDouble(pawnAction);
 
 #endregion
 
+Console.ReadLine();
+
 void Output<TPosition>(ISequence<TPosition> r) where TPosition : struct, ISquare<TPosition>
 {
     if (r is RelativeGraph<TPosition> g)
