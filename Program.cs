@@ -119,9 +119,7 @@ void OutputDouble<TPosition>(IDoubleSequence<TPosition> r)
 void All<TPosition>(ISequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition>  => RenderSequence(r, all: true, log: log);
 void AllDouble<TPosition>(IDoubleSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: false, log: log);
 void Stays<TPosition>(ISequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderSequence(r, all: false, log: log);
-void StaysDouble<TPosition>(IDoubleSequence<TPosition> r, bool log = false)
-    where TPosition : struct, ISquare<TPosition>
-    => RenderDoubleSequence(r, onlyActives: true, log: log);
+void StaysDouble<TPosition>(IDoubleSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: true, log: log);
 void RenderSequence<TPosition>(ISequence<TPosition> r, bool all, bool log) where TPosition : struct, ISquare<TPosition>
 {
 
