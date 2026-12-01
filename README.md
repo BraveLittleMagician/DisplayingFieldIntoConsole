@@ -29,7 +29,7 @@
 ## Как запустить
 
 ```bash
-git clone https://github.com
+git clone https://github.com/BraveLittleMagician/DisplayingFieldIntoConsole.git
 cd DisplayingFieldIntoConsole
 dotnet run
 ```
