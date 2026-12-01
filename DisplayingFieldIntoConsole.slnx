@@ -1,4 +1,3 @@
 <Solution>
-  <Project Path="../MovementAbilitiesLocal/MovementAbilitiesLocal/MovementAbilitiesLocal.csproj" />
-  <Project Path="DisplayingFieldIntoConsole/DisplayingFieldIntoConsole.csproj" />
+  <Project Path="DisplayingFieldIntoConsole.csproj" />
 </Solution>
