@@ -12,19 +12,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Libs\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Abstractions">
-      <HintPath>Libs\Abstractions.dll</HintPath>
-    </Reference>
-    <Reference Include="Geometry">
-      <HintPath>Libs\Geometry.dll</HintPath>
-    </Reference>
-    <Reference Include="Movements">
-      <HintPath>Libs\Movements.dll</HintPath>
-    </Reference>
+    <ProjectReference Include="..\HOMMLib-Geometry\HOMMLib-Geometry.csproj" />
+    <ProjectReference Include="..\HOMMLib-Movements\HOMMLib-Movements.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="../HOMMLib-Geometry/HOMMLib-Geometry.csproj" />
+  <Project Path="../HOMMLib-GeometryAbstractions/HOMMLib-GeometryAbstractions.csproj" />
+  <Project Path="../HOMMLib-Movements/HOMMLib-Movements.csproj" />
   <Project Path="DisplayingFieldIntoConsole.csproj" />
 </Solution>
