@@ -47,11 +47,11 @@ Stays(stepBudget);
 #endregion
 
 #region Pattern
-Pattern<Square2D> pattern = new(new Square2D(1, 0));
+Pattern<Square, Axes2D> pattern = new(new Square(1, 0, 0, 0));
 pattern = pattern
-    .WithAdded([new Square2D(2, 0), new Square2D(-1, 0), new Square2D(-2, 0)], purpose: true)
-    .WithAdded([new Square2D(0, 1), new Square2D(0, -1)], purpose: false)
-    .WithAdded([new Square2D(0, 2), new Square2D(0, -2)], purpose: true);
+    .WithAdded([new Square(2, 0, 0, 0), new Square(-1, 0, 0, 0), new Square(-2, 0, 0, 0)], able: true)
+    .WithAdded([new Square(0, 1, 0, 0), new Square(0, -1, 0, 0)], able: false)
+    .WithAdded([new Square(0, 2, 0, 0), new Square(0, -2, 0, 0)], able: true);
 
 Output(pattern);
 All(pattern);
