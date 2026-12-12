@@ -79,7 +79,7 @@ Stays(pathSet);
 Pattern<Square2D, D2> pawnMove = new(new Square2D(0, 1));
 Pattern<Square2D, D2> pawnAttack = new Pattern<Square2D, D2>(new Square2D(-1, 1)).WithAdded(new Square2D(1, 1), purpose: true);
 
-var pawnAction = new DoubleSequence<Pattern<Square2D, D2>, Pattern<Square2D, D2>, Square2D>(pawnMove, pawnAttack);
+var pawnAction = new MoveAttackSepareted<Pattern<Square2D, D2>, Pattern<Square2D, D2>, Square2D>(pawnMove, pawnAttack);
 
 OutputDouble<Square2D, D2>(pawnAction);
 AllDouble(pawnAction);
@@ -107,10 +107,10 @@ void Output<TPosition, TDim>(ISequence<TPosition> r) where TPosition : struct, I
 
     Console.WriteLine();
 }
-void OutputDouble<TPosition, TDim>(IDoubleSequence<TPosition> r) where TPosition : struct, ISquare<TPosition>, ISquareOfDim<TDim> where TDim : struct, IDim
+void OutputDouble<TPosition, TDim>(IMoveAttackSequence<TPosition> r) where TPosition : struct, ISquare<TPosition>, ISquareOfDim<TDim> where TDim : struct, IDim
 {
-    Console.WriteLine($"DoubleSequence: ActiveAxes={r.ActiveAxes}");
-    if (r is DoubleSequence<Pattern<TPosition, TDim>, Pattern<TPosition, TDim>, TPosition> p)
+    Console.WriteLine($"MoveAttackSepareted: ActiveAxes={r.ActiveAxes}");
+    if (r is MoveAttackSepareted<Pattern<TPosition, TDim>, Pattern<TPosition, TDim>, TPosition> p)
     {
         Console.WriteLine($"  Move: {p.MoveSequence}");
         Console.WriteLine($"  Attack: {p.AttackSequence}");
@@ -118,9 +118,9 @@ void OutputDouble<TPosition, TDim>(IDoubleSequence<TPosition> r) where TPosition
     Console.WriteLine();
 }
 void All<TPosition>(ISequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition>  => RenderSequence(r, all: true, log: log);
-void AllDouble<TPosition>(IDoubleSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: false, log: log);
+void AllDouble<TPosition>(IMoveAttackSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: false, log: log);
 void Stays<TPosition>(ISequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderSequence(r, all: false, log: log);
-void StaysDouble<TPosition>(IDoubleSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: true, log: log);
+void StaysDouble<TPosition>(IMoveAttackSequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition> => RenderDoubleSequence(r, onlyActives: true, log: log);
 void RenderSequence<TPosition>(ISequence<TPosition> r, bool all, bool log) where TPosition : struct, ISquare<TPosition>
 {
 
@@ -163,7 +163,7 @@ void RenderSequence<TPosition>(ISequence<TPosition> r, bool all, bool log) where
         }
     }
 }
-void RenderDoubleSequence<TPosition>(IDoubleSequence<TPosition> r, bool onlyActives, bool log) where TPosition : struct, ISquare<TPosition>
+void RenderDoubleSequence<TPosition>(IMoveAttackSequence<TPosition> r, bool onlyActives, bool log) where TPosition : struct, ISquare<TPosition>
 {
     if (!_fieldCreated) MakeField();
     Console.WriteLine();
