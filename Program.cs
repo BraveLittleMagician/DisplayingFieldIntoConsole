@@ -99,9 +99,9 @@ void Output<TPosition>(ISequence<TPosition> r) where TPosition : struct, ISquare
     else if (r is RelativeArea<TPosition> a)
         Console.WriteLine($"RelativeArea: Axes={a.ActiveAxes}, Radius={a.Length}, Circle={a.IsCircle}, Stayables=[{string.Join(", ", a.Ables)}]");
     else if (r is Pattern<TPosition> p)
-        Console.WriteLine($"Pattern: {p}, MaxDepth={p.MaxDepth}");
+        Console.WriteLine($"Pattern: {p}, MaxStepsFromStart={p.MaxDepth}");
     else if (r is PatternStepBudget<TPosition> sb)
-        Console.WriteLine($"PatternStepBudget: MaxSteps={sb.MaxSteps}, Axes={sb.ActiveAxes}, StayCells={sb.StayCells.Count}");
+        Console.WriteLine($"PatternStepBudget: MaxStepsFromStart={sb.MaxSteps}, Axes={sb.ActiveAxes}, StayCells={sb.StayCells.Count}");
     else if (r is PatternPathSet<TPosition>)
         Console.WriteLine($"PatternPathSet: ActiveAxes={r.ActiveAxes}");
 
