@@ -79,7 +79,7 @@ Stays(pathSet);
 Pattern<Square2D, D2> pawnMove = new(new Square2D(0, 1));
 Pattern<Square2D, D2> pawnAttack = new Pattern<Square2D, D2>(new Square2D(-1, 1)).WithAdded(new Square2D(1, 1), purpose: true);
 
-var pawnAction = new MoveAttackSepareted<Pattern<Square2D, D2>, Pattern<Square2D, D2>, Square2D>(pawnMove, pawnAttack);
+var pawnAction = new MoveAttackCompletelyDifferent<Pattern<Square2D, D2>, Pattern<Square2D, D2>, Square2D>(pawnMove, pawnAttack);
 
 OutputDouble<Square2D, D2>(pawnAction);
 AllDouble(pawnAction);
@@ -109,8 +109,8 @@ void Output<TPosition, TDim>(ISequence<TPosition> r) where TPosition : struct, I
 }
 void OutputDouble<TPosition, TDim>(IMoveAttackSequence<TPosition> r) where TPosition : struct, ISquare<TPosition>, ISquareOfDim<TDim> where TDim : struct, IDim
 {
-    Console.WriteLine($"MoveAttackSepareted: ActiveAxes={r.ActiveAxes}");
-    if (r is MoveAttackSepareted<Pattern<TPosition, TDim>, Pattern<TPosition, TDim>, TPosition> p)
+    Console.WriteLine($"MoveAttackCompletelyDifferent: ActiveAxes={r.ActiveAxes}");
+    if (r is MoveAttackCompletelyDifferent<Pattern<TPosition, TDim>, Pattern<TPosition, TDim>, TPosition> p)
     {
         Console.WriteLine($"  Move: {p.MoveSequence}");
         Console.WriteLine($"  Attack: {p.AttackSequence}");
