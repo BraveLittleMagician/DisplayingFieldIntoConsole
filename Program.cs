@@ -77,9 +77,10 @@ Stays(pathSet);
 #region PawnMove
 
 Pattern<Square2D, D2> pawnMove = new(new Square2D(0, 1));
-Pattern<Square2D, D2> pawnAttack = new Pattern<Square2D, D2>(new Square2D(-1, 1)).WithAdded(new Square2D(1, 1), purpose: true);
+Pattern<Square2D, D2> pawnAttack = new Pattern<Square2D, D2>(new Square2D(-1, 1))
+    .WithAdded(new Square2D(1, 1), purpose: true);
 
-var pawnAction = new MoveAttackCompletelyDifferent<Pattern<Square2D, D2>, Pattern<Square2D, D2>, Square2D>(pawnMove, pawnAttack);
+var pawnAction = new MoveAttackSameButDifferentPositionsOnSquare<Pattern<Square2D, D2>, Square2D, D2>(pawnMove, pawnAttack);
 
 OutputDouble<Square2D, D2>(pawnAction);
 AllDouble(pawnAction);
@@ -102,19 +103,30 @@ void Output<TPosition, TDim>(ISequence<TPosition> r) where TPosition : struct, I
         Console.WriteLine($"Pattern: {p}, MaxStepsFromStart={p.MaxStepsFromStart}");
     else if (r is PatternStepBudget<TPosition, TDim> sb)
         Console.WriteLine($"PatternStepBudget: MaxStepsFromStart={sb.MaxStepsFromStart}, Axes={sb.ActiveAxes}, StayCells={sb.StayCells.Count}");
-    else if (r is PatternPathSet<TPosition, TDim>)
-        Console.WriteLine($"PatternPathSet: ActiveAxes={r.ActiveAxes}");
+    else if (r is PatternPathSet<TPosition, TDim> ps)
+        Console.WriteLine($"PatternPathSet: ActiveAxes={ps.ActiveAxes}");
 
     Console.WriteLine();
 }
-void OutputDouble<TPosition, TDim>(IMoveAttackSequence<TPosition> r) where TPosition : struct, ISquare<TPosition>, ISquareOfDim<TDim> where TDim : struct, IDim
+void OutputDouble<TSquare, TDim>(IMoveAttackSequenceOnSquares<TSquare, TDim> r)
+    where TSquare : struct, ISquare<TSquare>, ISquareOfDim<TDim>
+    where TDim : struct, IDim
 {
-    Console.WriteLine($"MoveAttackCompletelyDifferent: ActiveAxes={r.ActiveAxes}");
-    if (r is MoveAttackCompletelyDifferent<Pattern<TPosition, TDim>, Pattern<TPosition, TDim>, TPosition> p)
+    Console.WriteLine($"{r.GetType().Name}: ActiveAxes={r.ActiveAxes}");
+    if (r is MoveAttackCompletelyDifferent<Pattern<TSquare, TDim>, Pattern<TSquare, TDim>, TSquare> p)
     {
         Console.WriteLine($"  Move: {p.MoveSequence}");
         Console.WriteLine($"  Attack: {p.AttackSequence}");
     }
+    Console.WriteLine();
+}
+
+void OutputDoubleDifferentDim<TSquare, ADim, BDim>(IMoveAttackSequenceOnSquares<TSquare, ADim, BDim> r)
+    where TSquare : struct, ISquare<TSquare>, ISquareOfDim<ADim>, ISquareOfDim<BDim>
+    where ADim : struct, IDim
+    where BDim : struct, IDim
+{
+    Console.WriteLine($"{r.GetType().Name}: MoveAxes={r.MoveActiveAxes}, AttackAxes={r.AttackActiveAxes}");
     Console.WriteLine();
 }
 void All<TPosition>(ISequence<TPosition> r, bool log = false) where TPosition : struct, ISquare<TPosition>  => RenderSequence(r, all: true, log: log);
