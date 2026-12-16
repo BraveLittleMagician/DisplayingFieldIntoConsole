@@ -12,7 +12,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HOMMLib-Geometry\HOMMLib-Geometry.csproj" />
     <ProjectReference Include="..\HOMMLib-Movements\HOMMLib-Movements.csproj" />
   </ItemGroup>
 
